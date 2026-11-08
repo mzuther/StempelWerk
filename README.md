@@ -113,13 +113,13 @@ pipx install --upgrade stempelwerk
     - Linux shell:
 
     ```bash
-    ./script/bootstrap
+    ./scripts/bootstrap
     ```
 
     - Windows PowerShell:
 
     ```ps1
-    .\script\bootstrap.ps1
+    .\scripts\bootstrap.ps1
     ```
 
     - Anywhere:
