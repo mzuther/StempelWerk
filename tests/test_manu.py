@@ -59,7 +59,7 @@ class TestManu(TestCommon):
     ) -> None:
         custom_config: CustomConfig = {}
 
-        config_path = tmp_path / 'nested/uncommon/location_and.suffix'
+        config_path = tmp_path / 'nested/uncommon/location.yaml'
         config_dir_path = config_path.parent
         config_dir_path.mkdir(parents=True)
 
@@ -87,7 +87,7 @@ class TestManu(TestCommon):
     ) -> None:
         custom_config: CustomConfig = {}
 
-        config_path = tmp_path / 'nested/yet/another/location_and.suffix'
+        config_path = tmp_path / 'nested/yet/another/location.json'
         config_dir_path = config_path.parent
         config_dir_path.mkdir(parents=True)
 
@@ -118,7 +118,7 @@ class TestManu(TestCommon):
     ) -> None:
         custom_config: CustomConfig = {}
 
-        config_path = tmp_path / 'nested/uncommon/location_and.suffix'
+        config_path = tmp_path / 'nested/uncommon/location.yaml'
         config_path.parent.mkdir(parents=True)
 
         _ = self.create_config(

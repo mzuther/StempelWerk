@@ -65,10 +65,6 @@ class TestCommon:
         config_type = config_path.suffix
         config_type = config_type.lower()
 
-        # FIXME: do not force configuration type
-        if config_type != '.yaml':
-            config_type = '.json'
-
         root_dir = config_path.parent
 
         if common_path_separator:  # pragma: no branching
