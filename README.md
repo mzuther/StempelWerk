@@ -88,7 +88,24 @@ whereas your templates and other files are not affected.
 ## Installation
 
 StempelWerk is currently developed in **Python 3.12**. The tests also run
-successfully on _Python 3.10_ and _Python 3.14_.
+successfully on _Python 3.11_ and _Python 3.15_:
+
+```bash
+PYTHON_TEST_VERSION="3.15"
+
+uv python install \
+    "${PYTHON_TEST_VERSION:?}"
+
+uv run --python \
+    "${PYTHON_TEST_VERSION:?}" -- \
+    ./scripts/test
+```
+
+That being said, I strongly recommend using the latest version available
+(from your Linux distribution or [python.org](https://www.python.org/).
+Otherwise, you risk severe damage from recent security issues.
+
+
 
 ### PyPI package
 
@@ -415,7 +432,7 @@ License](https://github.com/mzuther/StempelWerk/blob/main/LICENSE.md).
 
 In case you want to verify my claim of permissive licensing:
 
-```sh
+```bash
 uv run pip-licenses --order license
 ```
 
