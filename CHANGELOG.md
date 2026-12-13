@@ -14,6 +14,28 @@ happens._
 
 <!--- ---------------------------------------------------------------------- -->
 
+## 1.2.0 - 2026-12-13
+
+### Security
+- update dependencies
+
+### Added
+- read settings from either YAML or JSON
+- support Python 3.15
+
+### Changed
+- breaking change: configuration files must have correct suffix
+  - `my.settings` is not supported any more, use `my_settings.yaml` or `my_settings.json` instead
+  - such free-style suffixes were never officially supported (but they occurred in the tests)
+- breaking change: move script folder from `script` to `scripts`
+- breaking change: deprecate Python 3.10 (due to dependencies)
+- update code of conduct
+
+### Fixed
+- exclude a few branches from `coverage`
+
+<!--- ---------------------------------------------------------------------- -->
+
 ## 1.1.3 - 2026-11-05
 
 ### Changed
