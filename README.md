@@ -40,8 +40,10 @@ manual work. This can lead to a tremendous saving in development time and cost.
   - Jinja2 (and thus StempelWerk) can be extended using Python
 - **Permissive licensing**
   - StempelWerk: [BSD 3-Clause License](https://github.com/mzuther/StempelWerk/blob/main/LICENSE.md)
+  - Herkules: [BSD 3-Clause License](https://github.com/mzuther/Herkules/blob/main/LICENSE.md)
   - Jinja2: [BSD 3-Clause License](https://github.com/pallets/jinja/blob/main/LICENSE.txt)
   - Python: [PSF licencse](https://docs.python.org/3/license.html)
+  - PyYAML: [MIT License](https://github.com/yaml/pyyaml/blob/main/LICENSE)
   - uv: [MIT License](https://github.com/astral-sh/uv/blob/main/LICENSE-MIT)
 
 
@@ -162,8 +164,13 @@ For help on the command line, simply call:
 
 ### Command line argument `--globals`
 
-Path to a JSON file or a JSON-formatted string containing a dictionary of global
+Path to a file or string (YAML/JSON) containing a dictionary of global
 variables:
+
+``` yaml
+spam: eggs
+```
+or
 
 ``` json
 {
@@ -212,9 +219,9 @@ settings, loaded templates and added extensions. Very useful for debugging.
 
 ## Settings
 
-StempelWerk reads its settings from a JSON file (see `settings_example.json` for
-an example) . The path to this file is specified as command line argument, and
-is relative to the current working directory.
+StempelWerk reads its settings from a YAML/JSON file (see `settings_example.yaml`
+and `settings_example.json` for an example) . The path to this file is specified
+as command line argument, and is relative to the current working directory.
 
 _For cross-platform compatibility, I recommend using forward slashes in settings
 for path separators: `/spam/eggs`. StempelWerk will handle path separator
@@ -285,10 +292,15 @@ Jinja environment.
 _Most default values work well for me, but I **always** enable
 [`trim_blocks`](https://jinja.palletsprojects.com/en/3.1.x/templates/#whitespace-control):_
 
+```yaml
+jinja_options:
+  trim_blocks: true
+```
+or
 ```json
   "jinja_options": {
     "trim_blocks": true
-  },
+  }
 ```
 
 ### `jinja_extensions`
@@ -390,7 +402,7 @@ Thanks!
 
 
 
-## License
+## Licensing and copyright
 
 Copyright (c) 2020-2026 [Martin Zuther](https://www.mzuther.de/)
 
@@ -398,3 +410,17 @@ This program is free software and licensed under the terms of the [BSD 3-Clause
 License](https://github.com/mzuther/StempelWerk/blob/main/LICENSE.md).
 
 **Thank you for using free software!**
+
+### Included packages
+
+In case you want to verify my claim of permissive licensing:
+
+```sh
+uv run pip-licenses --order license
+```
+
+### Use of AI
+
+If it matters to you, none of my code for this project was written by LLMs.
+Therefore, you can use StempelWerk without wondering about the ethical use
+of AI-generated content (such as copyright issues).
