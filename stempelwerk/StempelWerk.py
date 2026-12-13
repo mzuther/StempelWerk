@@ -46,7 +46,6 @@ import copy
 import dataclasses
 import datetime
 import importlib
-import json
 import math
 import os
 import pathlib
@@ -56,6 +55,7 @@ import typing
 import herkules.Herkules as Herkules
 import herkules.HerkulesTypes as HerkulesTypes
 import jinja2
+import yaml
 
 from . import Types
 
@@ -351,9 +351,9 @@ class StempelWerk:
                 '--globals',
                 action='store',
                 help=(
-                    'string or file containing JSON-formatted global variables'
+                    'global variables as string (JSON) or path to file (YAML/JSON)'  # noqa: E501
                 ),
-                metavar='JSON',
+                metavar='GLOBALS',
                 dest='global_namespace',
             )
 
@@ -391,7 +391,7 @@ class StempelWerk:
 
             parser.add_argument(
                 'settings_file_path',
-                help='path to JSON file containing application settings',
+                help='application settings as path to file (YAML/JSON)',
                 metavar='SETTINGS_FILE',
             )
 
@@ -417,56 +417,84 @@ class StempelWerk:
             )
 
             # parse settings file
-            loaded_settings = self._load_json_file(settings_file_path)
+            loaded_settings = self._load_yaml_file(
+                file_path=settings_file_path,
+            )
 
             # parse global variables for Jinja environment
             #
             # provide default global namespace
             if args.global_namespace is None:
                 loaded_settings['global_namespace'] = {}
-            # parse JSON-formatted dictionary
-            elif args.global_namespace.strip().startswith('{'):
-                loaded_settings['global_namespace'] = json.loads(
-                    args.global_namespace
-                )
-            # load JSON file
             else:
-                loaded_settings['global_namespace'] = self._load_json_file(
-                    args.global_namespace
+                found_suffix = ''.join(
+                    args.global_namespace.rpartition('.')[1:3]
                 )
+                found_suffix = found_suffix.lower()
 
-            # here's where the magic happens: unpack JSON file into class
+                # load YAML/JSON from file (YAML 1.2 is a strict superset of
+                # JSON; see https://yaml.org/spec/1.2.2/#12-yaml-history)
+                if found_suffix in ['.yaml', '.json']:
+                    loaded_settings['global_namespace'] = self._load_yaml_file(
+                        file_path=args.global_namespace,
+                    )
+                # parse formatted dictionary (YAML/JSON)
+                else:
+                    loaded_settings['global_namespace'] = (
+                        self._load_yaml_string(
+                            yaml_string=args.global_namespace,
+                            data_origin='YAML/JSON string',
+                        )
+                    )
+
+            # unpack application settings into class
             self.settings = StempelWerk.Settings(**loaded_settings)
 
             # store settings that may be overwritten at runtime separately
             self.process_only_modified = args.process_only_modified
             self.verbosity = args.verbosity
 
-        def _load_json_file(
+        def _load_yaml_file(
             self,
-            json_file_path: str | pathlib.Path,
+            file_path: str | pathlib.Path,
         ) -> typing.Any:
             try:
-                # "json_file_path" may be a string, so convert it to a path
-                json_file_path = pathlib.Path(json_file_path)
+                # "yaml_file_path" may be a string, so convert it to a path
+                file_path = pathlib.Path(file_path)
+                file_name = f'"{file_path.name}"'
 
-                json_string = json_file_path.read_text()
-                parsed_json = json.loads(json_string)
+                yaml_string = file_path.read_text()
+                parsed_yaml = self._load_yaml_string(
+                    yaml_string=yaml_string,
+                    data_origin=file_name,
+                )
 
             except FileNotFoundError:
-                self.printer.error(f'File "{json_file_path}" not found.')
+                self.printer.error(f'File {file_name} not found.')
                 self.printer.error()
                 exit(1)
 
-            except json.decoder.JSONDecodeError as err:
-                self.printer.error(f'File "{json_file_path}" is broken:')
+            return parsed_yaml
+
+        def _load_yaml_string(
+            self,
+            yaml_string: str,
+            data_origin: str,
+        ) -> typing.Any:
+            try:
+                parsed_yaml = yaml.safe_load(
+                    stream=yaml_string,
+                )
+
+            except yaml.YAMLError as err:
+                self.printer.error(f'{data_origin} is broken:')
                 self.printer.error(f'{err}')
                 self.printer.error()
                 exit(1)
 
             except TypeError as err:
                 self.printer.error(
-                    f'Did you provide all settings in"{json_file_path}"?'
+                    f'Did you provide all settings in {data_origin}?'
                 )
                 self.printer.error(f'{err}')
                 self.printer.error()
@@ -474,7 +502,7 @@ class StempelWerk:
                 # print traceback to help with debugging
                 raise err
 
-            return parsed_json
+            return parsed_yaml
 
     # ---------------------------------------------------------------------
 

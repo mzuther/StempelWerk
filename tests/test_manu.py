@@ -211,7 +211,7 @@ class TestManu(TestCommon):
     # results, she concurs with the author of StempelWerk that this option
     # should always be enabled.
     @pytest.mark.datafiles(FIXTURE_DIR / '1_template_2_trim')
-    def test_render_trim(
+    def test_render_trim_json(
         self,
         datafiles: pathlib.Path,
     ) -> None:
@@ -222,6 +222,26 @@ class TestManu(TestCommon):
         }
 
         config_path = datafiles / 'settings.json'
+        self.run_and_compare(
+            custom_config,
+            config_path,
+        )
+
+    # Manu is up-to-date with latest technologies. Accordingly, she embraced
+    # the new "YAML movement" early on and is happy to find that StempelWerk
+    # is a member of that movement, too.
+    @pytest.mark.datafiles(FIXTURE_DIR / '1_template_2_trim')
+    def test_render_trim_yaml(
+        self,
+        datafiles: pathlib.Path,
+    ) -> None:
+        custom_config = {
+            'jinja_options': {
+                'trim_blocks': True,
+            },
+        }
+
+        config_path = datafiles / 'settings.yaml'
         self.run_and_compare(
             custom_config,
             config_path,

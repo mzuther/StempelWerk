@@ -8,6 +8,7 @@ import sys
 import typing
 
 import pytest
+import yaml
 
 from stempelwerk import Types
 from stempelwerk.StempelWerk import StempelWerk
@@ -60,6 +61,14 @@ class TestCommon:
         common_path_separator: bool = True,
     ) -> CustomConfig:
         config_path = pathlib.Path(config_path)
+
+        config_type = config_path.suffix
+        config_type = config_type.lower()
+
+        # FIXME: do not force configuration type
+        if config_type != '.yaml':
+            config_type = '.json'
+
         root_dir = config_path.parent
 
         if common_path_separator:  # pragma: no branching
@@ -93,20 +102,42 @@ class TestCommon:
         # overwrite defaults with custom settings
         config.update(custom_config)
 
-        json_string = json.dumps(
-            config,
-            ensure_ascii=False,
-            indent=2,
+        if config_type == '.json':
+            data_as_string = json.dumps(
+                config,
+                ensure_ascii=False,
+                indent=2,
+            )
+        elif config_type == '.yaml':
+            data_as_string = yaml.safe_dump(
+                data=config,
+            )
+        else:
+            raise NotImplementedError(
+                f'configuration via {config_type.upper()} file not supported'
+            )
+
+        config_path.write_text(
+            data_as_string,
         )
-        config_path.write_text(json_string)
 
         # load and parse stored settings
         actual_contents = config_path.read_text()
-        actual_config: CustomConfig = json.loads(
-            actual_contents,
+        is_json_file = actual_contents.startswith('{')
+
+        # ensure that we test the right thing
+        if config_type == '.json':
+            assert is_json_file
+        else:
+            assert not is_json_file
+
+        actual_config = yaml.safe_load(
+            stream=actual_contents,
         )
 
-        return actual_config
+        return CustomConfig(
+            actual_config,
+        )
 
     def compare_directories(
         self,
