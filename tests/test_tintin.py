@@ -29,7 +29,7 @@ class TestTinTin(TestCommon):
     # As thief who appeared in the global news, he obviously starts by testing
     # global variables.
     @pytest.mark.datafiles(FIXTURE_DIR / '1_global_variables')
-    def test_global_variables_from_string(
+    def test_global_variables_from_string_json(
         self,
         datafiles: pathlib.Path,
     ) -> None:
@@ -37,14 +37,35 @@ class TestTinTin(TestCommon):
             'stencil_dir_name': 'stencils',
         }
 
-        global_namespace_string = '{"NO_cast": true}'
+        global_namespace_string_json = '{"NO_cast": true}'
 
         # set up StempelWerk and execute full run
         config_path = datafiles / 'settings.json'
         self.run_and_compare(
             custom_config,
             config_path,
-            global_namespace=global_namespace_string,
+            global_namespace=global_namespace_string_json,
+        )
+
+    # Global thieves know global trends, so Tin Tin checks whether StempelWerk
+    # is modern enough to support the YAML crime wave of his cronies. It does.
+    @pytest.mark.datafiles(FIXTURE_DIR / '1_global_variables')
+    def test_global_variables_from_string_yaml(
+        self,
+        datafiles: pathlib.Path,
+    ) -> None:
+        custom_config = {
+            'stencil_dir_name': 'stencils',
+        }
+
+        global_namespace_string_yaml = 'NO_cast: true'
+
+        # set up StempelWerk and execute full run
+        config_path = datafiles / 'settings.json'
+        self.run_and_compare(
+            custom_config,
+            config_path,
+            global_namespace=global_namespace_string_yaml,
         )
 
     # Being a... Wait. Having been a chairman, Tin Tin is used to others doing
