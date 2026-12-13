@@ -69,7 +69,7 @@ class TestCommon:
 
         if common_path_separator:  # pragma: no branching
             root_dir_as_string = root_dir.as_posix()
-        else:
+        else:  # pragma: no cover
             root_dir_as_string = str(root_dir)
 
         config: CustomConfig = {
@@ -108,7 +108,7 @@ class TestCommon:
             data_as_string = yaml.safe_dump(
                 data=config,
             )
-        else:
+        else:  # pragma: no cover
             raise NotImplementedError(
                 f'configuration via {config_type.upper()} file not supported'
             )

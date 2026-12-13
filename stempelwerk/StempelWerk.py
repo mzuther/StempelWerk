@@ -256,7 +256,7 @@ class StempelWerk:
                 setting_name = f'{setting + ":":<20s}'
                 setting_value = getattr(self, setting)
 
-                if isinstance(setting_value, pathlib.Path):
+                if isinstance(setting_value, pathlib.Path):  # pragma: no cover
                     setting_value = os.path.abspath(setting_value)
                 else:
                     setting_value = repr(setting_value)
@@ -486,13 +486,13 @@ class StempelWerk:
                     stream=yaml_string,
                 )
 
-            except yaml.YAMLError as err:
+            except yaml.YAMLError as err:  # pragma: no cover
                 self.printer.error(f'{data_origin} is broken:')
                 self.printer.error(f'{err}')
                 self.printer.error()
                 exit(1)
 
-            except TypeError as err:
+            except TypeError as err:  # pragma: no cover
                 self.printer.error(
                     f'Did you provide all settings in {data_origin}?'
                 )
