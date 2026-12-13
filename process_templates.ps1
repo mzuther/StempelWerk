@@ -1,2 +1,2 @@
 # process all templates
-uv run stempelwerk "./settings_example.json"
+uv run stempelwerk "./settings_example.yaml"
