@@ -6,7 +6,12 @@ echo
 echo "[QUICK TESTS]"
 echo
 
-uv run pytest --ignore="./.git" -m "not slow" "$@"
+uv run \
+	--active \
+	pytest \
+		--ignore="./.git" \
+		-m "not slow" \
+		"$@"
 EXIT_CODE=$?
 
 if [ $EXIT_CODE -ne 0 ]; then
@@ -15,12 +20,18 @@ if [ $EXIT_CODE -ne 0 ]; then
 fi
 
 echo
+echo
 
 # run slow tests only when all other tests have passed
 echo "[SLOW TESTS]"
 echo
 
-uv run pytest --ignore="./.git" -m "slow" "$@"
+uv run \
+	--active \
+	pytest \
+		--ignore="./.git" \
+		-m "slow" \
+		"$@"
 EXIT_CODE=$?
 
 if [ $EXIT_CODE -eq 5 ]; then

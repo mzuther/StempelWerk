@@ -91,14 +91,9 @@ StempelWerk is currently developed in **Python 3.12**. The tests also run
 successfully on _Python 3.11_ and _Python 3.15_:
 
 ```bash
-PYTHON_TEST_VERSION="3.15"
-
-uv python install \
-    "${PYTHON_TEST_VERSION:?}"
-
-uv run --python \
-    "${PYTHON_TEST_VERSION:?}" -- \
-    ./scripts/test
+# bash
+./scripts/test_with_python "cpython3.11"
+./scripts/test_with_python "cpython3.15"
 ```
 
 That being said, I strongly recommend using the latest version available

@@ -13,6 +13,7 @@ if [ $EXIT_CODE -ne 0 ]; then
 fi
 
 echo
+echo
 echo "[MYPY]"
 echo
 

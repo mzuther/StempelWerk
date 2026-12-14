@@ -1,0 +1,35 @@
+#! /bin/bash
+
+# https://docs.astral.sh/uv/concepts/python-versions/
+PYTHON_TEST_VERSION="${1:?}"
+
+export VIRTUAL_ENV=".venv_${PYTHON_TEST_VERSION:?}"
+
+# ----------------
+
+echo
+echo "[INSTALL PYTHON]"
+echo
+
+uv python \
+	install \
+	"${PYTHON_TEST_VERSION:?}"
+
+uv venv \
+	--python "${PYTHON_TEST_VERSION:?}" \
+	--managed-python \
+	--clear \
+	"${VIRTUAL_ENV:?}"
+
+uv sync \
+	--active \
+	--locked \
+	--quiet
+
+# ----------------
+
+echo
+
+uv run \
+	--active \
+	-- "./scripts/test"
