@@ -207,11 +207,11 @@ wheels = [
 
 [[package]]
 name = "herkules"
-version = "1.3.1"
+version = "1.4.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/bd/cb/2a1e737762ed28193f8239046a16d5a9217c65e633eb578f678646e5d6e8/herkules-1.3.1.tar.gz", hash = "sha256:bb641af656aaae4f85381b8fb9f2e863449e5db1956b3c0ea2604abd3c5119a3", size = 290557, upload-time = "2026-11-05T13:07:17.511Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/19/04/5493aead13c4dfd7f85a4de42f8a157c423c4fbb1024bb70d6944df94fb5/herkules-1.4.0.tar.gz", hash = "sha256:fbfde2e723b35f2b81048af865e45407248455c5d883a22d87c71fb6881fb9e6", size = 273200, upload-time = "2026-12-14T12:27:38.683Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f9/11/e6f2fefaf20856fb354638ea03ad95faf4d98fb85979f84ab8f877b895cd/herkules-1.3.1-py3-none-any.whl", hash = "sha256:fba07d42f66336038b64cf3f296342ba18a17b236063efa7b04f18348373689e", size = 11442, upload-time = "2026-11-05T13:07:16.405Z" },
+    { url = "https://files.pythonhosted.org/packages/4c/4c/189d814fe444b78730c8b3414f5917a491d67f2ff1da14327700466d1ad1/herkules-1.4.0-py3-none-any.whl", hash = "sha256:4f40de14f9c90cccf000e79a3489a80756c45771ec79814a31e433fbc84d5fda", size = 11779, upload-time = "2026-12-14T12:27:37.427Z" },
 ]
 
 [[package]]
@@ -773,7 +773,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "herkules", specifier = ">=1.3.1,<1.4" },
+    { name = "herkules", specifier = ">=1.4.0,<1.5" },
     { name = "jinja2", specifier = ">=3.1.6,<4" },
     { name = "pyyaml", specifier = ">=6.0.4,<7" },
 ]

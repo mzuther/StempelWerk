@@ -1141,6 +1141,7 @@ class StempelWerk:
             selector=herkules_selector,
             modified_since=modified_since,
             relative_to_root=False,
+            include_directories=False,
         )
 
         return template_filenames
